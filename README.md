@@ -11,12 +11,12 @@ The site never runs the ingestion step. It reads the latest `catalog.json` and `
 
 ## Start the website
 
-Requires Node.js 20 or later.
+Requires Node.js 20 or later and pnpm (`npm install -g pnpm` or `corepack enable`).
 
 ```bash
 cd web
-npm install        # once
-npm run dev        # http://localhost:3000
+pnpm install       # once
+pnpm dev           # http://localhost:3000
 ```
 
 In dev mode, every page load reads the current files in `ingestion/output/`. After re-running the ingestion step, reload the page.
@@ -25,20 +25,20 @@ In dev mode, every page load reads the current files in `ingestion/output/`. Aft
 
 ```bash
 cd web
-npm run build      # writes a static site to web/out/ (the data is copied in)
-npm start          # serves web/out/ at http://localhost:3000
+pnpm build         # writes a static site to web/out/ (the data is copied in)
+pnpm start         # serves web/out/ at http://localhost:3000
 ```
 
 `web/out/` has no server code and makes no external API calls, so you can serve it from any static file server.
 
 ## Using the site
 
-- **Default view:** today's sessions (if today is an event day), excluding full ones.
-- **Filters:** dates, venue, walk-up only or reservation, and status (available, few seats left, walk-up only, full, ended).
-- **"My sessions":** shows only your favorites and reservations.
+- **Default view:** today's sessions (if today is an event day), excluding full ones, at all venues.
+- **Filter bar (one line):** search, then multi-select dropdowns for dates, status and venue, a walk-up / reservation selector and a "My sessions" checkbox.
+- **Venues:** Caesars Forum, Caesars Palace, MGM Grand, Wynn/Encore and Venetian. Smaller venues inside these hotels count as the hotel. Sessions elsewhere (e.g. Allegiant Stadium) appear only when all five venues are selected.
 - **Search:** matches title, session code and description.
-- **Sorting:** the date button switches between earliest first and latest first. It sorts by start time.
-- **List view / Card view:** switches the layout. There's no pagination: every matching session is shown.
+- **Sorting:** the "Date ↑/↓" button sorts by start time.
+- **List / Cards:** switches the layout. There's no pagination: every matching session is shown. In list view, date, type and status are colored chips, and the table scrolls sideways to show descriptions.
 - **Favorites (♥):** start from `personal.json`. Changes you make are saved in this browser's local storage. Reserved sessions show a "Reserved" status.
 
 Styles and logos come from the saved catalog page (`web/public/vendor/`). That CSS loads the Amazon Ember fonts from AWS's servers when you're online. Offline, the browser uses a fallback font and everything else works.
