@@ -31,6 +31,8 @@ pnpm start         # serves web/out/ at http://localhost:3000
 
 `web/out/` has no server code and makes no external API calls, so you can serve it from any static file server.
 
+The browser downloads `catalog.json` once and keeps it in its cache. A new copy is downloaded only when you rebuild with a changed catalog (the build stores a hash of the file). `personal.json` and `plan.json` are small and load fresh every time. In dev mode the catalog isn't cached, so a re-run of the ingestion shows up on reload.
+
 ## Using the site
 
 - **Default view:** today's sessions (if today is an event day), excluding full ones, at all venues.

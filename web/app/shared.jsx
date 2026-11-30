@@ -6,8 +6,46 @@ import { Heart } from 'lucide-react';
 import { cn } from './FilterBar';
 
 /** Fetches ingestion datasets by name, e.g. loadData('catalog', 'personal'). */
-export const loadData = (...names) =>
-  Promise.all(names.map((n) => fetch(`${process.env.NEXT_PUBLIC_BASE_PATH}/data/${n}.json`).then((r) => r.json())));
+export const loadData = (...names) => Promise.all(names.map((n) => (n === 'catalog' ? loadCatalog() : fetchJson(n))));
+
+const dataUrl = (name) => `${process.env.NEXT_PUBLIC_BASE_PATH}/data/${name}.json`;
+
+// personal.json and plan.json are never stored by the app: the browser's normal HTTP cache
+// applies (GitHub Pages: up to 10 minutes), then they're fetched again.
+async function fetchJson(name) {
+  const res = await fetch(dataUrl(name));
+  if (!res.ok) throw new Error(`${name}.json: HTTP ${res.status}`);
+  return res.json();
+}
+
+// The catalog is ~5 MB of static data: download it once, keep it in the browser's Cache API
+// (keyed by a build-time hash of the file) and in memory while the page is open. A new
+// catalog.json gets a new hash at build time, so it's fetched once and the old copy is dropped.
+// Dev mode skips the cache so re-running the ingestion shows up on reload.
+const CATALOG_CACHE = 'reinvent2026-catalog';
+let catalogPromise = null;
+
+function loadCatalog() {
+  catalogPromise ??= readCachedCatalog().catch((e) => {
+    catalogPromise = null; // let the next call retry
+    throw e;
+  });
+  return catalogPromise;
+}
+
+async function readCachedCatalog() {
+  if (process.env.NODE_ENV === 'development' || typeof caches === 'undefined') return fetchJson('catalog');
+  const key = `${dataUrl('catalog')}?v=${process.env.NEXT_PUBLIC_CATALOG_VERSION}`;
+  const cache = await caches.open(CATALOG_CACHE);
+  const hit = await cache.match(key);
+  if (hit) return hit.json();
+
+  const res = await fetch(dataUrl('catalog'), { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`catalog.json: HTTP ${res.status}`);
+  await Promise.all((await cache.keys()).map((old) => cache.delete(old))); // older versions
+  await cache.put(key, res.clone());
+  return res.json();
+}
 
 export const STATUS_LABELS = {
   available: 'Seats available',
