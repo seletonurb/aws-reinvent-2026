@@ -1,0 +1,12 @@
+
+# Python
+.venv/
+__pycache__/
+
+# macOS
+.DS_Store
+
+# Web app
+node_modules/
+.next/
+web/out/
