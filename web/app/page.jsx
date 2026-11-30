@@ -5,7 +5,7 @@ export default function Page() {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 border-b border-border bg-background">
         <div className="flex h-16 items-center gap-3 pr-3 sm:pr-6">
-          <img src="/logos/reinvent-logo.svg" alt="AWS" width="64" height="64" className="h-16 w-16" />
+          <img src={`${process.env.NEXT_PUBLIC_BASE_PATH}/logos/reinvent-logo.svg`} alt="AWS" width="64" height="64" className="h-16 w-16" />
           <span className="text-lg font-bold">re:Invent</span>
           <span className="ml-auto text-sm text-muted-foreground">Offline event catalog</span>
         </div>
@@ -16,7 +16,7 @@ export default function Page() {
       </main>
 
       <footer className="flex items-center gap-4 border-t border-border bg-muted px-6 py-6 text-xs text-muted-foreground">
-        <img src="/logos/aws-logo-white.svg" alt="AWS" width="40" height="40" className="h-10 w-10" />
+        <img src={`${process.env.NEXT_PUBLIC_BASE_PATH}/logos/aws-logo-white.svg`} alt="AWS" width="40" height="40" className="h-10 w-10" />
         <span className="text-base font-bold text-foreground">re:Invent</span>
         <span className="ml-auto">Personal offline copy of the AWS re:Invent 2026 event catalog. Not affiliated with AWS.</span>
       </footer>

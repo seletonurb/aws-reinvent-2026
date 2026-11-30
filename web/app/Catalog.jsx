@@ -94,7 +94,7 @@ export default function Catalog() {
   const set = (key, value) => setFilters((f) => ({ ...f, [key]: value }));
 
   useEffect(() => {
-    Promise.all(['catalog', 'personal'].map((f) => fetch(`/data/${f}.json`).then((r) => r.json())))
+    Promise.all(['catalog', 'personal'].map((f) => fetch(`${process.env.NEXT_PUBLIC_BASE_PATH}/data/${f}.json`).then((r) => r.json())))
       .then(([catalog, personal]) => {
         setData({ sessions: catalog.sessions, personal });
         setFilters(defaultFilters(catalog.sessions));
