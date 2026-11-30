@@ -1,7 +1,8 @@
 'use client';
 
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
-import FilterBar from './FilterBar';
+import { ArrowDown, ArrowUp, Heart, LayoutGrid, List } from 'lucide-react';
+import FilterBar, { FilterTrigger, cn } from './FilterBar';
 
 const STATUS_LABELS = {
   available: 'Seats available',
@@ -10,26 +11,38 @@ const STATUS_LABELS = {
   full: 'Full',
   ended: 'Ended',
 };
-const STATUS_COLORS = {
-  available: '#3fb950',
-  'few-seats': '#ff9900',
-  'walk-up': '#00a1c9',
-  full: '#ff5d64',
-  ended: '#879596',
-  reserved: '#c084fc',
-};
-const TYPE_COLORS = ['#7aa2f7', '#e0af68', '#9ece6a', '#bb9af7', '#7dcfff', '#f7768e', '#ff9e64', '#73daca'];
 const DEFAULT_STATUSES = Object.keys(STATUS_LABELS).filter((s) => s !== 'full');
+const FAVORITES_KEY = 'reinvent2026.favorites'; // { added: [ids], removed: [ids] } on top of personal.json
 
 // Venue filter: the five campus venues; "X (located in The Venetian)" counts as Venetian, etc.
 const VENUES = ['Caesars Forum', 'Caesars Palace', 'MGM Grand', 'Wynn/Encore', 'Venetian'];
 const VENUE_KEYWORDS = { 'Caesars Forum': 'Caesars Forum', 'Caesars Palace': 'Caesars Palace', 'MGM Grand': 'MGM', 'Wynn/Encore': 'Wynn', Venetian: 'Venetian' };
 const venueGroup = (s) => VENUES.find((v) => s.venue?.includes(VENUE_KEYWORDS[v]));
-const FAVORITES_KEY = 'reinvent2026.favorites'; // { added: [ids], removed: [ids] } on top of personal.json
+
+// Chip colors: portal-carreiras' semantic palette (soft background + strong text).
+const PALETTE = {
+  green: 'bg-success-soft text-success-strong',
+  blue: 'bg-info-soft text-info-strong',
+  yellow: 'bg-warning-soft text-warning-strong',
+  red: 'bg-destructive-soft text-destructive-strong',
+  purple: 'bg-purple-soft text-purple-strong',
+  orange: 'bg-orange-soft text-orange-strong',
+  teal: 'bg-teal-soft text-teal-strong',
+  gray: 'bg-neutral-soft text-neutral-strong',
+};
+const STATUS_PALETTE = { available: 'green', 'few-seats': 'orange', 'walk-up': 'blue', full: 'red', ended: 'gray', reserved: 'purple' };
+const TYPE_PALETTE = ['blue', 'green', 'yellow', 'purple', 'orange', 'teal', 'gray'];
+
+function typePalette(type = '') {
+  let hash = 0;
+  for (const ch of type) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return TYPE_PALETTE[hash % TYPE_PALETTE.length];
+}
 
 // ---------- formatting (times are kept in event time, as written in the catalog) ----------
 const fmtDay = (date) =>
   new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+const fmtDayMonth = (date) => `${date.slice(8, 10)}/${date.slice(5, 7)}`; // DD/MM
 
 function fmtTime(iso) {
   if (!iso) return '';
@@ -37,16 +50,8 @@ function fmtTime(iso) {
   return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
 }
 
-const fmtDayMonth = (date) => `${date.slice(8, 10)}/${date.slice(5, 7)}`; // DD/MM
-
-function typeColor(type = '') {
-  let hash = 0;
-  for (const ch of type) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
-  return TYPE_COLORS[hash % TYPE_COLORS.length];
-}
-
-const fmtRange = (s) => (s.start ? `${fmtTime(s.start)} – ${fmtTime(s.end)} PST` : 'Time TBA');
-const fmtPlace = (s) => [s.venue, s.area, s.room].filter(Boolean).join(' | ');
+const fmtRange = (s) => (s.start ? `${fmtTime(s.start)} – ${fmtTime(s.end)}` : 'Time TBA');
+const fmtPlace = (s) => [s.venue, s.area, s.room].filter(Boolean).join(' · ');
 const todayIso = () => new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD, local time
 
 // ---------- favorites: personal.json favorites + local changes saved in the browser ----------
@@ -114,8 +119,9 @@ export default function Catalog() {
         filters.days.has(s.date) &&
         filters.statuses.has(s.seatStatus) &&
         (allVenues || filters.venues.has(venueGroup(s))) &&
-        (filters.walkUp === 'any' || s.walkUpOnly === (filters.walkUp === 'yes')) &&
+        (!filters.walkUp || s.walkUpOnly === (filters.walkUp === 'yes')) &&
         (!filters.mineOnly || favorites.has(s.id) || reserved.has(s.id)) &&
+        (!filters.reservedOnly || reserved.has(s.id)) &&
         (!search || `${s.title} ${s.code} ${s.description}`.toLowerCase().includes(search)),
     );
     // ISO times sort correctly as text; sessions without a time go last.
@@ -123,152 +129,129 @@ export default function Catalog() {
     return newestFirst ? list.reverse() : list;
   }, [data, filters, favorites, reserved, search, newestFirst]);
 
-  if (error) return <p className="app-message">Could not load the catalog data ({error}). Run the ingestion step first.</p>;
-  if (!data || !filters) return <p className="app-message">Loading catalog…</p>;
+  if (error) return <p className="py-10 text-sm text-destructive">Could not load the catalog data ({error}). Run the ingestion step first.</p>;
+  if (!data || !filters) return <p className="py-10 text-sm text-muted-foreground">Loading catalog…</p>;
 
-  const cardProps = (s) => ({
+  const itemProps = (s) => ({
     session: s,
     favorite: favorites.has(s.id),
-    reserved: reserved.has(s.id),
+    status: reserved.has(s.id) ? 'reserved' : s.seatStatus,
     onToggleFavorite: () => toggleFavorite(s.id),
   });
 
   return (
-    <div id="rf-catalog" className="rf-widget">
+    <div className="flex flex-col gap-4">
       <FilterBar
         filters={filters}
         set={set}
         options={options}
-        shown={visible.length}
-        total={data.sessions.length}
-        newestFirst={newestFirst}
-        onSort={() => setNewestFirst(!newestFirst)}
-        view={view}
-        onView={() => setView(view === 'cards' ? 'list' : 'cards')}
-        onReset={() => setFilters(defaultFilters(data.sessions))}
+        onClearAll={() => setFilters(allFilters(options))}
+        actions={
+          <>
+            <span className="whitespace-nowrap text-sm text-muted-foreground">
+              {visible.length} of {data.sessions.length}
+            </span>
+            <FilterTrigger active={false} onClick={() => setNewestFirst(!newestFirst)} title="Sort by start time">
+              {newestFirst ? <ArrowDown className="h-3.5 w-3.5" /> : <ArrowUp className="h-3.5 w-3.5" />}
+              <span className="font-medium">Date</span>
+            </FilterTrigger>
+            <ViewToggle value={view} onChange={setView} />
+          </>
+        }
       />
 
-      <div className="main-content">
-        <div className="search-content">
-          {view === 'cards' ? (
-            <ul className="search-results">
+      {view === 'cards' ? (
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {visible.map((s) => (
+            <SessionCard key={s.id} {...itemProps(s)} />
+          ))}
+        </ul>
+      ) : (
+        <div className="overflow-x-auto rounded-lg border border-border bg-card">
+          <table className="w-full text-xs sm:text-sm">
+            <thead className="sticky top-0 z-10 bg-muted">
+              <tr className="border-b border-border">
+                {['', 'Date', 'Time', 'Venue', 'Type', 'Status', 'Session', 'Description'].map((h, i) => (
+                  <th key={i} className="whitespace-nowrap px-2 py-2 text-left text-xs font-medium tracking-wider text-muted-foreground sm:px-3">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
               {visible.map((s) => (
-                <SessionCard key={s.id} {...cardProps(s)} />
+                <SessionRow key={s.id} {...itemProps(s)} />
               ))}
-            </ul>
-          ) : (
-            <div className="app-table-scroll">
-              <table className="app-table">
-                <thead>
-                  <tr>
-                    <th />
-                    <th>Date</th>
-                    <th>Time</th>
-                    <th>Venue</th>
-                    <th>Type</th>
-                    <th>Status</th>
-                    <th>Session</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {visible.map((s) => (
-                    <SessionRow key={s.id} {...cardProps(s)} />
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+            </tbody>
+          </table>
         </div>
-      </div>
+      )}
     </div>
   );
 }
 
 // ---------- pieces ----------
-function SessionCard({ session: s, favorite, reserved, onToggleFavorite }) {
+function SessionCard({ session: s, favorite, status, onToggleFavorite }) {
   return (
-    <li className="catalog-result session-result">
-      <div className="catalog-result-title session-title rf-simple-flex-frame">
-        <div className="catalog-result-title-text">
-          <div className="title-text">
-            {s.title} ({s.code})
-          </div>
+    <li className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4 shadow-sm">
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="text-sm font-semibold leading-snug">
+          {s.title} <span className="font-normal text-muted-foreground">({s.code})</span>
+        </h3>
+        <FavoriteButton favorite={favorite} onClick={onToggleFavorite} title={s.title} />
+      </div>
+      <div className="flex flex-wrap gap-1">
+        <Chip palette={STATUS_PALETTE[status]}>{statusLabel(status)}</Chip>
+        <Chip palette={typePalette(s.type)}>{s.type}</Chip>
+        {s.level && <Chip palette="gray">{s.level}</Chip>}
+      </div>
+      <p className="line-clamp-4 text-sm text-muted-foreground">{s.description}</p>
+      <div className="mt-auto text-sm">
+        <div className="font-medium tabular-nums">
+          {s.date ? fmtDay(s.date) : 'Date TBA'} · {fmtRange(s)} PST
         </div>
-        <div className="catalog-result-options session-options">
-          <FavoriteButton favorite={favorite} onClick={onToggleFavorite} title={s.title} />
-        </div>
+        <div className="text-muted-foreground">{fmtPlace(s)}</div>
       </div>
-
-      <div className="rf-attribute user-text-content">
-        {[['Type', s.type], ['Level', s.level], ['Topics', s.topics.join(', ')]].map(
-          ([name, value]) =>
-            value && (
-              <div key={name} className={`attribute-${name}`}>
-                <span className="attribute-name">{name}: </span>
-                <span className="attribute-values">{value}</span>
-              </div>
-            ),
-        )}
-      </div>
-
-      <div className="rf-attribute abstract-component rf-abstract-component user-text-content">
-        <div className="description">{s.description}</div>
-      </div>
-
-      <div className="rf-attribute times-component rf-times-component">
-        <ul className="session-actions">
-          <li className="rf-flex-frame rf-flex-vertical-center gap-y-1">
-            <StatusPill session={s} reserved={reserved} />
-            <div className="rf-session-card-time-location rf-flex-frame">
-              <div className="session-time-and-location rf-black-text">
-                <div className="semibold session-date-time">
-                  <span className="session-date">{s.date ? fmtDay(s.date) : 'Date TBA'} </span>
-                  <span className="session-time">{fmtRange(s)}</span>
-                </div>
-                <span className="session-location">{fmtPlace(s)}</span>
-              </div>
-            </div>
-          </li>
-        </ul>
-      </div>
-
       {s.speakers.length > 0 && (
-        <div className="rf-attribute speakers-component rf-speakers-component">
-          <div className="session-details speaker-details">
-            {s.speakers.map((p, i) => (
-              <p key={i}>
-                <strong>{p.name}</strong>
-                {p.title && `, ${p.title}`}
-              </p>
-            ))}
-          </div>
-        </div>
+        <ul className="border-t border-border pt-2 text-xs text-muted-foreground">
+          {s.speakers.map((p, i) => (
+            <li key={i}>
+              <span className="font-medium text-foreground">{p.name}</span>
+              {p.title && `, ${p.title}`}
+            </li>
+          ))}
+        </ul>
       )}
     </li>
   );
 }
 
-function SessionRow({ session: s, favorite, reserved, onToggleFavorite }) {
+function SessionRow({ session: s, favorite, status, onToggleFavorite }) {
   return (
-    <tr>
-      <td>
+    <tr className="border-b border-border align-middle hover:bg-muted">
+      <td className="px-1 py-2 sm:px-2">
         <FavoriteButton favorite={favorite} onClick={onToggleFavorite} title={s.title} />
       </td>
-      <td>{s.date && <span className="app-chip">{fmtDayMonth(s.date)}</span>}</td>
-      <td className="app-nowrap">{s.start ? `${fmtTime(s.start)} – ${fmtTime(s.end)}` : 'TBA'}</td>
-      <td className="app-nowrap">{s.venue}</td>
-      <td>
-        <span className="app-chip" style={{ '--chip': typeColor(s.type) }}>{s.type}</span>
+      <td className="px-2 py-2 sm:px-3">
+        {s.date && (
+          <span className="inline-flex rounded-full bg-secondary px-2 py-0.5 text-xs font-medium tabular-nums text-secondary-foreground sm:px-2.5 sm:py-1">
+            {fmtDayMonth(s.date)}
+          </span>
+        )}
       </td>
-      <td>
-        <StatusChip status={reserved ? 'reserved' : s.seatStatus} />
+      <td className="whitespace-nowrap px-2 py-2 tabular-nums sm:px-3">{fmtRange(s)}</td>
+      <td className="whitespace-nowrap px-2 py-2 sm:px-3">{s.venue}</td>
+      <td className="px-2 py-2 sm:px-3">
+        <Chip palette={typePalette(s.type)}>{s.type}</Chip>
       </td>
-      <td className="app-session">
-        <strong>{s.code}</strong> {s.title}
+      <td className="px-2 py-2 sm:px-3">
+        <Chip palette={STATUS_PALETTE[status]}>{statusLabel(status)}</Chip>
       </td>
-      <td>
-        <div className="app-description" title={s.description}>
+      <td className="min-w-48 px-2 py-2 sm:min-w-72 sm:px-3">
+        <span className="font-medium">{s.code}</span> {s.title}
+      </td>
+      <td className="min-w-64 px-2 py-2 text-muted-foreground sm:min-w-[420px] sm:px-3">
+        <div className="line-clamp-2" title={s.description}>
           {s.description}
         </div>
       </td>
@@ -276,40 +259,55 @@ function SessionRow({ session: s, favorite, reserved, onToggleFavorite }) {
   );
 }
 
-function StatusChip({ status }) {
-  return (
-    <span className="app-chip" style={{ '--chip': STATUS_COLORS[status] }}>
-      {status === 'reserved' ? 'Reserved' : STATUS_LABELS[status]}
-    </span>
-  );
+/** portal-carreiras' table chip: rounded, soft palette fill, small medium-weight text. */
+function Chip({ palette = 'gray', children }) {
+  return <span className={cn('inline-block whitespace-nowrap rounded px-2 py-0.5 text-xs font-medium', PALETTE[palette])}>{children}</span>;
 }
 
-function StatusPill({ session, reserved }) {
-  return (
-    <span className="mdBtnR mdBtnR-outline-primary session-main-action app-status">
-      {reserved ? 'Reserved' : STATUS_LABELS[session.seatStatus]}
-    </span>
-  );
-}
-
-const HEART_OPEN =
-  'M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z';
-const HEART_FULL =
-  'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z';
+const statusLabel = (status) => (status === 'reserved' ? 'Reserved' : STATUS_LABELS[status]);
 
 function FavoriteButton({ favorite, onClick, title }) {
   return (
     <button
       type="button"
-      className="rfSI favorite-catalog-result favorite-session cursor-pointer"
       aria-pressed={favorite}
       aria-label={`${favorite ? 'Remove' : 'Add'} favorite: ${title}`}
       onClick={onClick}
+      className={cn(
+        'flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-muted',
+        favorite ? 'text-destructive' : 'text-subtle hover:text-foreground',
+      )}
     >
-      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-        <path d={favorite ? HEART_FULL : HEART_OPEN} fill="currentColor" />
-      </svg>
+      <Heart className="h-4 w-4" fill={favorite ? 'currentColor' : 'none'} aria-hidden="true" />
     </button>
+  );
+}
+
+/** Segmented icon toggle (portal-carreiras' ViewToggle). */
+function ViewToggle({ value, onChange }) {
+  const views = [
+    { value: 'list', icon: List, label: 'List' },
+    { value: 'cards', icon: LayoutGrid, label: 'Cards' },
+  ];
+  return (
+    <div role="group" aria-label="View" className="inline-flex rounded-md border border-input bg-background">
+      {views.map(({ value: v, icon: Icon, label }) => (
+        <button
+          key={v}
+          type="button"
+          onClick={() => onChange(v)}
+          aria-pressed={value === v}
+          aria-label={`View as ${label}`}
+          title={label}
+          className={cn(
+            'flex h-9 w-9 items-center justify-center transition-colors first:rounded-l-md last:rounded-r-md focus:outline-none focus:ring-2 focus:ring-ring',
+            value === v ? 'bg-action text-action-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+          )}
+        >
+          <Icon className="h-4 w-4" aria-hidden />
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -326,7 +324,21 @@ function defaultFilters(sessions) {
     days: new Set(days.includes(todayIso()) ? [todayIso()] : days),
     statuses: new Set(DEFAULT_STATUSES),
     venues: new Set(VENUES),
-    walkUp: 'any',
+    walkUp: '',
     mineOnly: false,
+    reservedOnly: false,
+  };
+}
+
+// Nothing filtered out ("Clear all").
+function allFilters(options) {
+  return {
+    query: '',
+    days: new Set(options.days.map((o) => o.value)),
+    statuses: new Set(options.statuses.map((o) => o.value)),
+    venues: new Set(VENUES),
+    walkUp: '',
+    mineOnly: false,
+    reservedOnly: false,
   };
 }

@@ -1,53 +1,25 @@
 import Catalog from './Catalog';
 
-const HEADER_STYLE = { '--header-bg': '#000', '--header-position': 'relative', '--nav-link-color': '#fff' };
-
 export default function Page() {
   return (
-    <>
-      <header id="aws-header-root" className="aws-header rf-n2s5i1" style={HEADER_STYLE}>
-        <div className="header-container rf-n2s5i1">
-          <div className="header-logo rf-n2s5i1">
-            <a className="rf-n2s5i1" href="/">
-              <img className="rf-n2s5i1" src="/vendor/reinvent-logo.svg" alt="AWS re:Invent" width="192" height="64" />
-            </a>
-          </div>
-          <div className="header-actions rf-n2s5i1">
-            <span className="action-link rf-n2s5i1">Offline event catalog</span>
-          </div>
+    <div className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-30 border-b border-border bg-background">
+        <div className="flex h-16 items-center gap-3 pr-3 sm:pr-6">
+          <img src="/logos/reinvent-logo.svg" alt="AWS" width="64" height="64" className="h-16 w-16" />
+          <span className="text-lg font-bold">re:Invent</span>
+          <span className="ml-auto text-sm text-muted-foreground">Offline event catalog</span>
         </div>
       </header>
 
-      <div id="rf-content" className="rfComp-canvas rf-workflow rf-accessibility">
-        <div className="rfwf-body-content rf-workflow-body-content">
-          <div className="page-builder-display-reset rf-accessibility">
-            <div className="flex-box-section-full reinvent-session-catalog atomic atomic-element bg-color-[#0F141A]">
-              <div className="flex-box-section-full-interior">
-                <div className="flex-box-section">
-                  <div className="flex-box-child rf-grid-layout-100">
-                    <Catalog />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <main className="flex-1 px-2 py-3 sm:px-6 sm:py-4">
+        <Catalog />
+      </main>
 
-      <footer className="aws-footer rf-1sq5jhf">
-        <div className="aws-footer__container rf-1sq5jhf">
-          <div className="aws-footer__row-2 rf-1sq5jhf">
-            <div className="aws-footer__main-content-wrapper rf-1sq5jhf">
-              <div className="aws-footer__logo rf-1sq5jhf">
-                <img className="rf-1sq5jhf" src="/vendor/aws-logo-white.svg" alt="AWS" width="250" height="55" />
-              </div>
-            </div>
-          </div>
-          <div className="aws-footer__copyright rf-1sq5jhf">
-            Personal offline copy of the AWS re:Invent 2026 event catalog. Not affiliated with AWS.
-          </div>
-        </div>
+      <footer className="flex items-center gap-4 border-t border-border bg-muted px-6 py-6 text-xs text-muted-foreground">
+        <img src="/logos/aws-logo-white.svg" alt="AWS" width="40" height="40" className="h-10 w-10" />
+        <span className="text-base font-bold text-foreground">re:Invent</span>
+        <span className="ml-auto">Personal offline copy of the AWS re:Invent 2026 event catalog. Not affiliated with AWS.</span>
       </footer>
-    </>
+    </div>
   );
 }

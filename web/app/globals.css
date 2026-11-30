@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+/* Token names follow portal-carreiras (apps/web/src/styles/globals.css) so its components
+   port as-is; the values are the AWS re:Invent 2026 catalog's dark palette. */
+@theme {
+  --color-background: #000000;
+  --color-foreground: #ffffff;
+  --color-card: #26231c; /* --aws-bg: catalog card */
+  --color-muted: #161d26; /* --aws-dark */
+  --color-muted-foreground: #b5bdc9; /* --aws-gray */
+  --color-subtle: #8d96a3;
+  --color-border: rgb(255 255 255 / 0.25); /* --aws-white-25 */
+  --color-input: rgb(255 255 255 / 0.35);
+  --color-ring: #66ccff;
+
+  --color-primary: #66ccff; /* --aws-light-blue */
+  --color-primary-foreground: #13100b; /* --aws-black */
+  --color-secondary: #232b37; /* --aws-metal */
+  --color-secondary-foreground: #ffffff;
+  --color-action: #ffffff;
+  --color-action-foreground: #13100b;
+
+  /* Chips: translucent fill + bright text, from the catalog's status colours */
+  --color-destructive: #ff5d54;
+  --color-destructive-soft: rgb(255 93 84 / 0.18);
+  --color-destructive-strong: #ff8a83;
+  --color-success-soft: rgb(60 191 0 / 0.2);
+  --color-success-strong: #77fb72;
+  --color-warning-soft: rgb(255 199 11 / 0.18);
+  --color-warning-strong: #ffc70b; /* --aws-yellow */
+  --color-info-soft: rgb(102 204 255 / 0.16);
+  --color-info-strong: #66ccff;
+  --color-purple-soft: rgb(204 0 102 / 0.25);
+  --color-purple-strong: #ff66b3;
+  --color-orange-soft: rgb(255 153 0 / 0.18);
+  --color-orange-strong: #ff9900;
+  --color-teal-soft: rgb(0 211 187 / 0.18);
+  --color-teal-strong: #00d3bb; /* --aws-mint */
+  --color-neutral-soft: rgb(255 255 255 / 0.1);
+  --color-neutral-strong: #f3f3f7; /* --aws-offwhite */
+}
+
+/* Native controls (select menus, checkboxes, scrollbars) in dark mode too. */
+html {
+  color-scheme: dark;
+}
