@@ -1,0 +1,233 @@
+{
+ "days": [
+  {
+   "date": "2026-11-30",
+   "title": "Monday – cloud + AI for Portal Carreiras",
+   "summary": "MGM Grand in the morning, Caesars Forum in the afternoon, Venetian in the evening.",
+   "items": [
+    {
+     "time": "07:00–08:20",
+     "start": "2026-11-30T07:00:00-08:00",
+     "end": "2026-11-30T08:20:00-08:00",
+     "venue": "MGM Grand",
+     "room": null,
+     "session": "Arrive and get coffee. Reserve CON316-R if you haven't yet",
+     "why": null,
+     "kind": "activity",
+     "code": null,
+     "sessionId": null
+    },
+    {
+     "time": "08:30–09:30",
+     "start": "2026-11-30T08:30:00-08:00",
+     "end": "2026-11-30T09:30:00-08:00",
+     "venue": "MGM Grand",
+     "room": "Chairman's 363 (Purple Theater)",
+     "session": "STG301 – Scale data for RAG and AI agents with S3 Vectors (Breakout 300)",
+     "why": "AI search over documents and contracts",
+     "kind": "session",
+     "code": "STG301",
+     "sessionId": "1780441490286001Grtw"
+    },
+    {
+     "time": "09:30–09:55",
+     "start": "2026-11-30T09:30:00-08:00",
+     "end": "2026-11-30T09:55:00-08:00",
+     "venue": "MGM Grand",
+     "room": "Content Hub",
+     "session": "Walk the Content Hub",
+     "why": null,
+     "kind": "activity",
+     "code": null,
+     "sessionId": null
+    },
+    {
+     "time": "10:00–11:00",
+     "start": "2026-11-30T10:00:00-08:00",
+     "end": "2026-11-30T11:00:00-08:00",
+     "venue": "MGM Grand",
+     "room": "Chairman's 363 (Green Theater)",
+     "session": "SEC302-SC4 – Governance foundations for AI workloads (Breakout, simulcast)",
+     "why": "Core AWS account governance plus AI guardrails",
+     "kind": "session",
+     "code": "SEC302-SC4",
+     "sessionId": "1795047353031001H0Wg"
+    },
+    {
+     "time": "11:30–12:30",
+     "start": "2026-11-30T11:30:00-08:00",
+     "end": "2026-11-30T12:30:00-08:00",
+     "venue": "MGM Grand",
+     "room": "Chairman's 363 (Purple Theater)",
+     "session": "AIM368 – How ISVs ship agent products: Twilio and Typeform on AgentCore (Breakout 300)",
+     "why": "Per-tenant isolation, identity and cost tracking for AI features",
+     "kind": "session",
+     "code": "AIM368",
+     "sessionId": "1780441464812001Gai3"
+    },
+    {
+     "time": "12:30–13:00",
+     "start": "2026-11-30T12:30:00-08:00",
+     "end": "2026-11-30T13:00:00-08:00",
+     "venue": "MGM Grand → Caesars Forum",
+     "room": null,
+     "session": "Travel (~30 min)",
+     "why": null,
+     "kind": "activity",
+     "code": null,
+     "sessionId": null
+    },
+    {
+     "time": "13:00–13:25",
+     "start": "2026-11-30T13:00:00-08:00",
+     "end": "2026-11-30T13:25:00-08:00",
+     "venue": "Caesars Forum",
+     "room": "Forum Event Plaza",
+     "session": "Startup Plaza: ask about AWS Activate credits",
+     "why": null,
+     "kind": "activity",
+     "code": null,
+     "sessionId": null
+    },
+    {
+     "time": "13:30–14:30",
+     "start": "2026-11-30T13:30:00-08:00",
+     "end": "2026-11-30T14:30:00-08:00",
+     "venue": "Caesars Forum",
+     "room": "Forum 120 (Blue Theater)",
+     "session": "STG309 – Shared file storage for containers, serverless and Lambda (Breakout 300)",
+     "why": "Storage basics, mapped to your document management",
+     "kind": "session",
+     "code": "STG309",
+     "sessionId": "1780441490740001GCbS"
+    },
+    {
+     "time": "14:35–15:00",
+     "start": "2026-11-30T14:35:00-08:00",
+     "end": "2026-11-30T15:00:00-08:00",
+     "venue": "Caesars Forum",
+     "room": "Forum 110",
+     "session": "Line up early (few seats)",
+     "why": null,
+     "kind": "activity",
+     "code": null,
+     "sessionId": null
+    },
+    {
+     "time": "15:00–17:00",
+     "start": "2026-11-30T15:00:00-08:00",
+     "end": "2026-11-30T17:00:00-08:00",
+     "venue": "Caesars Forum",
+     "room": "Forum 110",
+     "session": "CON316-R – Transform your SaaS for the agentic AI era on Amazon ECS (Workshop 300)",
+     "why": "Best match of the day",
+     "kind": "session",
+     "code": "CON316-R",
+     "sessionId": "1780442278352001chmU"
+    },
+    {
+     "time": "17:00–17:30",
+     "start": "2026-11-30T17:00:00-08:00",
+     "end": "2026-11-30T17:30:00-08:00",
+     "venue": "Caesars Forum → Venetian",
+     "room": null,
+     "session": "Travel (~25–30 min)",
+     "why": null,
+     "kind": "activity",
+     "code": null,
+     "sessionId": null
+    },
+    {
+     "time": "17:30–17:50",
+     "start": "2026-11-30T17:30:00-08:00",
+     "end": "2026-11-30T17:50:00-08:00",
+     "venue": "Venetian",
+     "room": "Hall B, Expo (Global Impact Theater)",
+     "session": "COP348 – Monitor and optimize costs for Amazon Bedrock (Lightning)",
+     "why": "Controlling AI spend per customer",
+     "kind": "session",
+     "code": "COP348",
+     "sessionId": "1780937531834001TyrM"
+    },
+    {
+     "time": "18:00–18:20",
+     "start": "2026-11-30T18:00:00-08:00",
+     "end": "2026-11-30T18:20:00-08:00",
+     "venue": "Venetian",
+     "room": "Hall B, Expo (Builder Theater)",
+     "session": "COM344 – Now serverless has servers. What now? (Lightning)",
+     "why": "Where serverless is heading, useful if you move off Cloud Run",
+     "kind": "session",
+     "code": "COM344",
+     "sessionId": "1780442262851001cpai"
+    },
+    {
+     "time": "18:30–18:50",
+     "start": "2026-11-30T18:30:00-08:00",
+     "end": "2026-11-30T18:50:00-08:00",
+     "venue": "Venetian",
+     "room": "Hall B, Expo (Builder Theater)",
+     "session": "COM342 – Building an agentic learning app with Kiro (Lightning)",
+     "why": "Agent that reads photos of paper pages, like document intake",
+     "kind": "session",
+     "code": "COM342",
+     "sessionId": "1780442262603001cBYV"
+    },
+    {
+     "time": "18:50–19:10",
+     "start": "2026-11-30T18:50:00-08:00",
+     "end": "2026-11-30T19:10:00-08:00",
+     "venue": "Venetian",
+     "room": "Hall B, Expo",
+     "session": "AWS009 – Expo Welcome Reception",
+     "why": "Networking",
+     "kind": "session",
+     "code": "AWS009",
+     "sessionId": "1787852032272001jpCU"
+    },
+    {
+     "time": "19:10–20:45",
+     "start": "2026-11-30T19:10:00-08:00",
+     "end": "2026-11-30T20:45:00-08:00",
+     "venue": "Venetian",
+     "room": "Ballroom E",
+     "session": "Line up, then KEY001 – Developer Keynote",
+     "why": null,
+     "kind": "session",
+     "code": "KEY001",
+     "sessionId": "1791492157127001UCdR"
+    }
+   ],
+   "backup": [
+    {
+     "time": "15:00–16:00",
+     "start": "2026-11-30T15:00:00-08:00",
+     "end": "2026-11-30T16:00:00-08:00",
+     "venue": "Caesars Forum",
+     "room": "Forum 120 (Blue Theater)",
+     "session": "STG201 – Persistent memory, shared context, instant discovery. Solving storage for AI agents (Breakout 200)",
+     "why": "Backup if CON316-R is full",
+     "kind": "session",
+     "code": "STG201",
+     "sessionId": "1780441490628001GCvg"
+    },
+    {
+     "time": "16:00–17:00",
+     "start": "2026-11-30T16:00:00-08:00",
+     "end": "2026-11-30T17:00:00-08:00",
+     "venue": "Caesars Forum",
+     "room": "Forum 120 (Purple Theater)",
+     "session": "API319 – Orchestrating AI agents with AWS serverless services (Breakout 300)",
+     "why": "Backup if CON316-R is full; close to your BullMQ background jobs",
+     "kind": "session",
+     "code": "API319",
+     "sessionId": "1780441462626001G5Mi"
+    }
+   ],
+   "notes": [
+    "The keynote runs to 20:45; leave at 20:00 if you need to stop then.",
+    "CON316-R has few seats and needs a reservation."
+   ]
+  }
+ ]
+}

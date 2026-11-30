@@ -1,14 +1,18 @@
 // Serves the latest datasets straight from ../ingestion/output (read per request in dev,
-// copied into out/data/ by `npm run build`). The site never runs the ingestion step itself.
+// copied into out/data/ by `pnpm build`). The site never runs the ingestion step itself.
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const DATA_DIR = path.join(process.cwd(), '..', 'ingestion', 'output');
-const EMPTY = { 'personal.json': '{"reserved":[],"favorites":[]}' };
+// Optional files: served empty when missing. catalog.json is required.
+const EMPTY = {
+  'personal.json': '{"reserved":[],"favorites":[]}',
+  'plan.json': '{"days":[]}',
+};
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
-export const generateStaticParams = () => [{ file: 'catalog.json' }, { file: 'personal.json' }];
+export const generateStaticParams = () => ['catalog.json', 'personal.json', 'plan.json'].map((file) => ({ file }));
 
 export async function GET(_request, { params }) {
   const { file } = await params;

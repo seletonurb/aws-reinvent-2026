@@ -40,5 +40,6 @@ pnpm start         # serves web/out/ at http://localhost:3000
 - **Sorting:** the "Date ↑/↓" button sorts by start time.
 - **List / Cards:** the icon toggle on the right switches the layout. There's no pagination: every matching session is shown. In list view, date, type and status are colored chips, and the table scrolls sideways to show descriptions.
 - **Favorites (♥):** start from `personal.json`. Changes you make are saved in this browser's local storage. Reserved sessions show a "Reserved" status.
+- **My plan (`/plan`):** your day-by-day schedule from `ingestion/output/plan.json` (`{ days: [{ date, title, summary, notes[], items[], backup[] }] }`). There's one tab per day, opening on today. Rows show colored venue chips and catalog chips with ♥ for linked sessions, and the current time slot is highlighted. On mobile, rows stack into cards. If the file is missing, the page says so.
 
 The components (filter bar, chips, table) follow the portal-carreiras web app and use Tailwind CSS. The colors and logos are the AWS re:Invent 2026 catalog's (`web/app/globals.css`, `web/public/logos/`). Nothing is loaded from the internet.
