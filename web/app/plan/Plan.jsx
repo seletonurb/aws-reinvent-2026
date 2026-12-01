@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronRight } from 'lucide-react';
 import { cn } from '../FilterBar';
 import {
   Chip,
@@ -48,7 +48,11 @@ export default function Plan() {
   useEffect(() => {
     loadData('plan', 'catalog', 'personal')
       .then(([plan, catalog, personal]) => {
-        const days = plan.days ?? [];
+        // Days newest first; within a day, events in ascending time order.
+        const byStart = (a, b) => Date.parse(a.start) - Date.parse(b.start);
+        const days = [...(plan.days ?? [])]
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .map((d) => ({ ...d, items: [...(d.items ?? [])].sort(byStart), backup: [...(d.backup ?? [])].sort(byStart) }));
         setData({ days, sessions: new Map(catalog.sessions.map((s) => [s.id, s])), personal });
         setDate(days.some((d) => d.date === todayIso()) ? todayIso() : days[0]?.date ?? null);
       })
@@ -108,10 +112,16 @@ export default function Plan() {
         <PlanTable caption={`Schedule for ${fmtDay(day.date)}`} items={day.items ?? []} {...rowProps} />
 
         {day.backup?.length > 0 && (
-          <div className="flex flex-col gap-2">
-            <h2 className="text-base font-semibold">Backup</h2>
-            <PlanTable caption="Backup sessions" items={day.backup} {...rowProps} />
-          </div>
+          <details key={day.date} className="group flex flex-col gap-2">
+            <summary className="flex cursor-pointer list-none items-center gap-2 text-base font-semibold [&::-webkit-details-marker]:hidden">
+              <ChevronRight className="h-4 w-4 transition-transform group-open:rotate-90" aria-hidden="true" />
+              Backup
+              <span className="text-sm font-normal text-muted-foreground">({day.backup.length} sessions)</span>
+            </summary>
+            <div className="mt-2">
+              <PlanTable caption="Backup sessions" items={day.backup} {...rowProps} />
+            </div>
+          </details>
         )}
 
         {day.notes?.length > 0 && (

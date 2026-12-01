@@ -216,37 +216,455 @@
    ],
    "backup": [
     {
+     "time": "09:00–10:00",
+     "start": "2026-11-30T09:00:00-08:00",
+     "end": "2026-11-30T10:00:00-08:00",
+     "venue": "Venetian",
+     "room": "Venetian Theatre",
+     "session": "SNR302 – A leader's guide to the AI you haven't seen yet (Mainstage 300)",
+     "why": "AWS's Chief AI and Technology Officer (Dr. Matt Wood) on where AI is heading next; livestreamed",
+     "focus": "Mainstage",
+     "repeats": [],
+     "kind": "session",
+     "code": "SNR302",
+     "sessionId": "1780442221068001cCiD"
+    },
+    {
+     "time": "09:00–09:20",
+     "start": "2026-11-30T09:00:00-08:00",
+     "end": "2026-11-30T09:20:00-08:00",
+     "venue": "Wynn/Encore",
+     "room": "Cristal 2 | Content Hub | Lightning Theater",
+     "session": "SVS206 – Building fast, serverless web apps with AWS Lambda Web Functions (Lightning talk 200)",
+     "why": "Lambda Web Functions run Express apps unchanged, with active-CPU pricing; also directly applicable to Portal Carreiras",
+     "focus": "Cloud skills",
+     "repeats": [],
+     "kind": "session",
+     "code": "SVS206",
+     "sessionId": "1780442265811001cuPi"
+    },
+    {
+     "time": "09:00–10:00",
+     "start": "2026-11-30T09:00:00-08:00",
+     "end": "2026-11-30T10:00:00-08:00",
+     "venue": "Wynn/Encore",
+     "room": "Cristal 2 | Content Hub | Purple Theater",
+     "session": "IND216 – Beyond AIOps: Operating safely in the age of agent sprawl (Breakout 200)",
+     "why": "Running many agents safely: inventory, ownership, identity and blast-radius limits (HMRC case)",
+     "focus": "AI skills",
+     "repeats": [],
+     "kind": "session",
+     "code": "IND216",
+     "sessionId": "1780441474412001GuqA"
+    },
+    {
+     "time": "09:00–10:00",
+     "start": "2026-11-30T09:00:00-08:00",
+     "end": "2026-11-30T10:00:00-08:00",
+     "venue": "MGM Grand",
+     "room": "Boulevard 165",
+     "session": "DAT443-R – Context engineering for agents: memory, SQL, knowledge graphs & skills (Chalk talk 400)",
+     "why": "Context engineering for agents (memory, SQL, knowledge graphs, skills); one of the most sought-after agent skills. Level 400",
+     "focus": "AI skills",
+     "repeats": [
+      "2026-12-01",
+      "2026-12-02"
+     ],
+     "kind": "session",
+     "code": "DAT443-R",
+     "sessionId": "1780442240173001cLxq"
+    },
+    {
+     "time": "10:00–11:00",
+     "start": "2026-11-30T10:00:00-08:00",
+     "end": "2026-11-30T11:00:00-08:00",
+     "venue": "Caesars Forum",
+     "room": "Forum 103",
+     "session": "SVS324-R – Building agentic apps with serverless: Lambda as your agent's toolbox (Chalk talk 300)",
+     "why": "Using Lambda functions as an agent's tools; combines serverless with agents",
+     "focus": "AI skills",
+     "repeats": [
+      "2026-12-03"
+     ],
+     "kind": "session",
+     "code": "SVS324-R",
+     "sessionId": "1780442250949001cCMw"
+    },
+    {
+     "time": "10:00–11:00",
+     "start": "2026-11-30T10:00:00-08:00",
+     "end": "2026-11-30T11:00:00-08:00",
+     "venue": "Wynn/Encore",
+     "room": "Cristal 2 | Content Hub | Light Blue Theater",
+     "session": "SEC302 – Governance foundations for AI workloads that grow into autonomous agents (Breakout 300)",
+     "why": "Governance foundations for AI workloads with Control Tower, Config and Organizations",
+     "focus": "AI skills",
+     "repeats": [],
+     "kind": "session",
+     "code": "SEC302",
+     "sessionId": "1780442222121001c2uu"
+    },
+    {
+     "time": "10:00–11:00",
+     "start": "2026-11-30T10:00:00-08:00",
+     "end": "2026-11-30T11:00:00-08:00",
+     "venue": "MGM Grand",
+     "room": "Room 306",
+     "session": "NET217-R – More than a heartbeat: Designing health checks that matter (Chalk talk 200)",
+     "why": "Designing health checks that matter (ELB, Global Accelerator, Route 53): checking database readiness and replica lag, plus graceful failover; everyday production skill",
+     "focus": "Cloud skills",
+     "repeats": [
+      "2026-12-01"
+     ],
+     "kind": "session",
+     "code": "NET217-R",
+     "sessionId": "1780441501665001GFY1"
+    },
+    {
+     "time": "10:30–11:30",
+     "start": "2026-11-30T10:30:00-08:00",
+     "end": "2026-11-30T11:30:00-08:00",
+     "venue": "Venetian",
+     "room": "Venetian Theatre",
+     "session": "SNR304 – A leader's guide to how AI is changing Amazon’s ways of working (Mainstage 300)",
+     "why": "How AI is changing day-to-day work at Amazon, with Amazon's HR VP; useful for career planning",
+     "focus": "Mainstage",
+     "repeats": [],
+     "kind": "session",
+     "code": "SNR304",
+     "sessionId": "1780442221180001cqvF"
+    },
+    {
+     "time": "10:30–11:30",
+     "start": "2026-11-30T10:30:00-08:00",
+     "end": "2026-11-30T11:30:00-08:00",
+     "venue": "Caesars Forum",
+     "room": "Alliance 305",
+     "session": "DVT302-R – Too many tools: Building software in the age of agents (Chalk talk 300)",
+     "why": "Building software in the age of agents: handling tool sprawl (your earlier favorite)",
+     "focus": "AI skills",
+     "repeats": [
+      "2026-12-01"
+     ],
+     "kind": "session",
+     "code": "DVT302-R",
+     "sessionId": "1780442240521001ck0R"
+    },
+    {
+     "time": "11:30–12:30",
+     "start": "2026-11-30T11:30:00-08:00",
+     "end": "2026-11-30T12:30:00-08:00",
+     "venue": "Caesars Forum",
+     "room": "Forum 103",
+     "session": "SVS317-R – Integrating AI agents with event-driven architectures (Chalk talk 300)",
+     "why": "Connecting AI agents to event-driven architectures (EventBridge, queues)",
+     "focus": "AI skills",
+     "repeats": [
+      "2026-12-02"
+     ],
+     "kind": "session",
+     "code": "SVS317-R",
+     "sessionId": "1780442250876001c6kp"
+    },
+    {
+     "time": "11:30–12:30",
+     "start": "2026-11-30T11:30:00-08:00",
+     "end": "2026-11-30T12:30:00-08:00",
+     "venue": "MGM Grand",
+     "room": "Chairman's 363 | Content Hub | Purple Theater",
+     "session": "AIM368 – How ISVs ship agent products faster: Twilio and Typeform on AgentCore (Breakout 300)",
+     "why": "How ISVs (Twilio, Typeform) solve multi-tenancy, isolation and cost tracking for agents on AgentCore",
+     "focus": "Project",
+     "repeats": [],
+     "kind": "session",
+     "code": "AIM368",
+     "sessionId": "1780441464812001Gai3"
+    },
+    {
+     "time": "11:30–12:30",
+     "start": "2026-11-30T11:30:00-08:00",
+     "end": "2026-11-30T12:30:00-08:00",
+     "venue": "MGM Grand",
+     "room": "Premier 311",
+     "session": "ARC302-R – Building multi-tenant RAG: Isolation, cost, and scale (Chalk talk 300)",
+     "why": "Multi-tenant RAG: keeping tenants isolated and tracking cost per tenant at scale",
+     "focus": "Project",
+     "repeats": [
+      "2026-12-03"
+     ],
+     "kind": "session",
+     "code": "ARC302-R",
+     "sessionId": "1780441496894001Gsb2"
+    },
+    {
+     "time": "11:30–12:30",
+     "start": "2026-11-30T11:30:00-08:00",
+     "end": "2026-11-30T12:30:00-08:00",
+     "venue": "Caesars Palace",
+     "room": "Octavius 4 | Content Hub | Purple Theater",
+     "session": "API402 – Building event-driven architectures in the age of AI agents (Breakout 400)",
+     "why": "Event-driven architecture in the age of AI agents; a core architecture skill applied to agents. Level 400",
+     "focus": "Cloud skills",
+     "repeats": [],
+     "kind": "session",
+     "code": "API402",
+     "sessionId": "1780441462569001G7iM"
+    },
+    {
+     "time": "11:30–12:30",
+     "start": "2026-11-30T11:30:00-08:00",
+     "end": "2026-11-30T12:30:00-08:00",
+     "venue": "Wynn/Encore",
+     "room": "Encore Ballroom 5",
+     "session": "COM401 – AI Didn't Wait for Security: Now What? (Breakout 400)",
+     "why": "How security has to catch up with AI adoption; a broad view of AI security. Level 400, also simulcast at Caesars Forum and the Venetian",
+     "focus": "AI skills",
+     "repeats": [],
+     "kind": "session",
+     "code": "COM401",
+     "sessionId": "1780441467012001Gp1V"
+    },
+    {
+     "time": "12:00–13:00",
+     "start": "2026-11-30T12:00:00-08:00",
+     "end": "2026-11-30T13:00:00-08:00",
+     "venue": "Wynn/Encore",
+     "room": "Debussy 1",
+     "session": "DAT307-R – Build stateful agentic AI workflows with Aurora, MCP, and AgentCore (Chalk talk 300)",
+     "why": "Stateful agent workflows with Aurora PostgreSQL, MCP and AgentCore",
+     "focus": "AI skills",
+     "repeats": [
+      "2026-12-01",
+      "2026-12-02"
+     ],
+     "kind": "session",
+     "code": "DAT307-R",
+     "sessionId": "1790358224000001iHhX"
+    },
+    {
+     "time": "12:00–13:00",
+     "start": "2026-11-30T12:00:00-08:00",
+     "end": "2026-11-30T13:00:00-08:00",
+     "venue": "Wynn/Encore",
+     "room": "Encore Ballroom 3",
+     "session": "IND331-R – Don't rewrite your APIs: Make them agent-ready for agentic AI (Chalk talk 300)",
+     "why": "Making existing APIs usable by agents without rewriting them",
+     "focus": "AI skills",
+     "repeats": [
+      "2026-12-03"
+     ],
+     "kind": "session",
+     "code": "IND331-R",
+     "sessionId": "1790358234985001iB7S"
+    },
+    {
+     "time": "12:00–13:00",
+     "start": "2026-11-30T12:00:00-08:00",
+     "end": "2026-11-30T13:00:00-08:00",
+     "venue": "Caesars Palace",
+     "room": "Roman I",
+     "session": "AIM386-S – Build durable AI agents with AgentCore and Temporal (sponsored by Temporal) (Breakout 300)",
+     "why": "Durable agents that survive failures (AgentCore plus Temporal); relates to how you run BullMQ jobs. Sponsored",
+     "focus": "AI skills",
+     "repeats": [],
+     "kind": "session",
+     "code": "AIM386-S",
+     "sessionId": "1780441489471001Gr50"
+    },
+    {
+     "time": "12:00–13:00",
+     "start": "2026-11-30T12:00:00-08:00",
+     "end": "2026-11-30T13:00:00-08:00",
+     "venue": "Venetian",
+     "room": "Ballroom F | Content Hub | Blue Theater",
+     "session": "AIM277-S – Running Vercel in your own AWS account (sponsored by Vercel) (Breakout 200)",
+     "why": "Running Vercel inside your own AWS account; your web apps are on Vercel today. Sponsored",
+     "focus": "Project",
+     "repeats": [],
+     "kind": "session",
+     "code": "AIM277-S",
+     "sessionId": "1780441485733001GnnH"
+    },
+    {
+     "time": "13:30–14:30",
+     "start": "2026-11-30T13:30:00-08:00",
+     "end": "2026-11-30T14:30:00-08:00",
+     "venue": "MGM Grand",
+     "room": "Room 304",
+     "session": "DVT337-R – Build a SaaS control plane with Kiro specs and Strands multi-tenant constructs (Builders' 300)",
+     "why": "Building a SaaS control plane with Kiro specs and multi-tenant constructs",
+     "focus": "Project",
+     "repeats": [
+      "2026-12-03"
+     ],
+     "kind": "session",
+     "code": "DVT337-R",
+     "sessionId": "1790358224678001ieMn"
+    },
+    {
+     "time": "14:00–15:00",
+     "start": "2026-11-30T14:00:00-08:00",
+     "end": "2026-11-30T15:00:00-08:00",
+     "venue": "Caesars Forum",
+     "room": "Summit 216 | Showcase Theater",
+     "session": "AWS205 – Beyond capability: Designing AI for an era of converged privacy & trust (Mainstage 200)",
+     "why": "Privacy and trust in AI design, with Amazon security leadership; clashes with STG309",
+     "focus": "Mainstage",
+     "repeats": [],
+     "kind": "session",
+     "code": "AWS205",
+     "sessionId": "1786406740617001LQP1"
+    },
+    {
+     "time": "14:30–15:30",
+     "start": "2026-11-30T14:30:00-08:00",
+     "end": "2026-11-30T15:30:00-08:00",
+     "venue": "MGM Grand",
+     "room": "Chairman's 363 | Content Hub | Purple Theater",
+     "session": "AIM370 – Trusting agents in production: end-to-end security with AgentCore (Breakout 300)",
+     "why": "Securing agents end to end with AgentCore (isolation, identity, permissions); also simulcast at Forum 120",
+     "focus": "AI skills",
+     "repeats": [],
+     "kind": "session",
+     "code": "AIM370",
+     "sessionId": "1780441464697001GwWk"
+    },
+    {
      "time": "14:30–15:30",
      "start": "2026-11-30T14:30:00-08:00",
      "end": "2026-11-30T15:30:00-08:00",
      "venue": "Caesars Forum",
-     "room": "Forum 120 (Turquoise Theater)",
-     "session": "AIM370-SC2 – Trusting agents in production: end-to-end security with AgentCore (Breakout, simulcast)",
-     "why": "If you have no CON316-R seat: securing AI agents is a fast-growing skill",
+     "room": "Academy 417",
+     "session": "OPN405-R – Reduce LLM inference costs up to 80% through caching with Valkey (Chalk talk 400)",
+     "why": "Cutting LLM costs by up to 80% with Valkey caching; Valkey is the open-source Redis fork, so your Redis knowledge carries over. Level 400",
      "focus": "AI skills",
+     "repeats": [
+      "2026-12-02"
+     ],
      "kind": "session",
-     "code": "AIM370-SC2",
-     "sessionId": "1795047336451001HPGP"
+     "code": "OPN405-R",
+     "sessionId": "1780442248503001cAfC"
+    },
+    {
+     "time": "15:00–16:00",
+     "start": "2026-11-30T15:00:00-08:00",
+     "end": "2026-11-30T16:00:00-08:00",
+     "venue": "Wynn/Encore",
+     "room": "Cristal 2 | Content Hub | Red Theater",
+     "session": "ARC203 – What SOA taught us about building agents in production (Breakout 200)",
+     "why": "Production agent patterns explained through service-oriented architecture (SOA) ideas you already know; level 200",
+     "focus": "AI skills",
+     "repeats": [],
+     "kind": "session",
+     "code": "ARC203",
+     "sessionId": "1780441463206001GAb0"
+    },
+    {
+     "time": "15:00–16:00",
+     "start": "2026-11-30T15:00:00-08:00",
+     "end": "2026-11-30T16:00:00-08:00",
+     "venue": "Caesars Palace",
+     "room": "Octavius 4 | Content Hub | Blue Theater",
+     "session": "DAT317 – A practitioner’s guide to data for agentic AI (Breakout 300)",
+     "why": "Data for agentic AI: MCP, RAG and best-practice architectures with AWS databases",
+     "focus": "AI skills",
+     "repeats": [],
+     "kind": "session",
+     "code": "DAT317",
+     "sessionId": "1780441469589001Gd7z"
+    },
+    {
+     "time": "15:00–16:00",
+     "start": "2026-11-30T15:00:00-08:00",
+     "end": "2026-11-30T16:00:00-08:00",
+     "venue": "MGM Grand",
+     "room": "Chairman's 363 | Content Hub | Builders' Session 1",
+     "session": "AIM378 – MCP and A2A for SaaS: making your product agent-ready (Builders' 300)",
+     "why": "Making a SaaS product usable by agents with MCP and A2A; also applicable to Portal Carreiras",
+     "focus": "AI skills",
+     "repeats": [],
+     "kind": "session",
+     "code": "AIM378",
+     "sessionId": "1786043769783001q4Ll"
+    },
+    {
+     "time": "15:30–17:30",
+     "start": "2026-11-30T15:30:00-08:00",
+     "end": "2026-11-30T17:30:00-08:00",
+     "venue": "Wynn/Encore",
+     "room": "Cristal 7",
+     "session": "ARC406 – Visualizing multi-tenant isolation: Catch your noisy neighbors (Workshop 400)",
+     "why": "Seeing multi-tenant isolation in practice and catching noisy neighbors. Level 400 workshop",
+     "focus": "Project",
+     "repeats": [],
+     "kind": "session",
+     "code": "ARC406",
+     "sessionId": "1780442274927001crTT"
     },
     {
      "time": "16:00–17:00",
      "start": "2026-11-30T16:00:00-08:00",
      "end": "2026-11-30T17:00:00-08:00",
      "venue": "Caesars Forum",
-     "room": "Forum 120 (Purple Theater)",
+     "room": "Forum 120 | Content Hub | Purple Theater",
      "session": "API319 – Orchestrating AI agents with AWS serverless services (Breakout 300)",
-     "why": "If you have no CON316-R seat: Step Functions and Lambda for long-running agent workflows",
+     "why": "Step Functions and Lambda for long-running agent workflows with human approvals",
      "focus": "AI skills",
+     "repeats": [],
      "kind": "session",
      "code": "API319",
      "sessionId": "1780441462626001G5Mi"
+    },
+    {
+     "time": "16:00–17:00",
+     "start": "2026-11-30T16:00:00-08:00",
+     "end": "2026-11-30T17:00:00-08:00",
+     "venue": "Wynn/Encore",
+     "room": "Latour 5",
+     "session": "ARC326-R – When one tenant spikes 100x, your architecture decides who pays (Chalk talk 300)",
+     "why": "Stopping one tenant's traffic spike from hurting all the others (your earlier favorite)",
+     "focus": "Project",
+     "repeats": [
+      "2026-12-02"
+     ],
+     "kind": "session",
+     "code": "ARC326-R",
+     "sessionId": "1780442233443001cJV1"
+    },
+    {
+     "time": "16:30–17:30",
+     "start": "2026-11-30T16:30:00-08:00",
+     "end": "2026-11-30T17:30:00-08:00",
+     "venue": "Venetian",
+     "room": "Venetian Theatre",
+     "session": "SNR308 – A leader's guide to how Amazon built its data foundation for agents (Mainstage 300)",
+     "why": "How Amazon built the data foundation for its agents, with the VP of AWS Database Services",
+     "focus": "Mainstage",
+     "repeats": [],
+     "kind": "session",
+     "code": "SNR308",
+     "sessionId": "1780442221509001cfDw"
+    },
+    {
+     "time": "17:00–17:20",
+     "start": "2026-11-30T17:00:00-08:00",
+     "end": "2026-11-30T17:20:00-08:00",
+     "venue": "Venetian",
+     "room": "Hall B | Expo | Builder Theater",
+     "session": "COM341 – The AgentCore Governance Loop: Policy, Guardrails, Observability (Lightning talk 300)",
+     "why": "The AgentCore governance loop of policy, guardrails and observability, in 20 minutes",
+     "focus": "AI skills",
+     "repeats": [],
+     "kind": "session",
+     "code": "COM341",
+     "sessionId": "1780442262536001cmiG"
     }
    ],
    "notes": [
     "The CEO Keynote (KEY002, Matt Garman) is Tuesday Dec 1, 08:30–10:45, Venetian Ballroom E.",
     "AWS203, AWS206 and KEY001 are livestreamed, so you can watch the full recordings later.",
     "The keynote runs to 20:45; leave at 20:00 if you need to stop then.",
-    "CON316-R is reserved; the backup is only needed if plans change."
+    "The backup list has alternatives and sessions to look up later; many clash with the plan or are full. Check `repeats` to catch one on a later day."
    ]
   }
  ]
